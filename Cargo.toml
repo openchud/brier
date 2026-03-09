@@ -1,0 +1,15 @@
+[package]
+name = "brier"
+version = "0.1.0"
+edition = "2024"
+authors = ["Rob Dekovich <rob@usealto.ai>"]
+description = "Brier scores, calibration curves, and forecast evaluation for probabilistic predictions"
+license = "MIT"
+repository = "https://github.com/rdekovich/brier"
+keywords = ["brier", "calibration", "forecasting", "probability", "prediction"]
+categories = ["mathematics", "science"]
+readme = "README.md"
+
+[dependencies]
+
+[dev-dependencies]
