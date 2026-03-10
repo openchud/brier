@@ -55,12 +55,7 @@ impl ForecastTracker {
     /// - 1.0: well calibrated
     ///
     /// Requires at least `min_samples` forecasts to produce an adjustment.
-    pub fn confidence_adjustment(
-        &self,
-        min_samples: usize,
-        min: f64,
-        max: f64,
-    ) -> f64 {
+    pub fn confidence_adjustment(&self, min_samples: usize, min: f64, max: f64) -> f64 {
         if self.forecasts.len() < min_samples {
             return 1.0;
         }
@@ -128,9 +123,6 @@ mod tests {
             t.record(0.5, i % 2 == 0);
         }
         let adj = t.confidence_adjustment(10, 0.5, 1.5);
-        assert!(
-            (adj - 1.0).abs() < f64::EPSILON,
-            "Should be neutral: {adj}"
-        );
+        assert!((adj - 1.0).abs() < f64::EPSILON, "Should be neutral: {adj}");
     }
 }

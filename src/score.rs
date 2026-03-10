@@ -120,10 +120,7 @@ mod tests {
 
     #[test]
     fn terrible_forecaster() {
-        let forecasts = vec![
-            Forecast::new(1.0, false),
-            Forecast::new(0.0, true),
-        ];
+        let forecasts = vec![Forecast::new(1.0, false), Forecast::new(0.0, true)];
         let score = BrierScore::compute(&forecasts);
         assert!((score.mean - 1.0).abs() < f64::EPSILON);
     }
@@ -149,10 +146,7 @@ mod tests {
 
     #[test]
     fn skill_score_better_than_baseline() {
-        let forecasts = vec![
-            Forecast::new(0.9, true),
-            Forecast::new(0.1, false),
-        ];
+        let forecasts = vec![Forecast::new(0.9, true), Forecast::new(0.1, false)];
         let score = BrierScore::compute(&forecasts);
         // Baseline: always predict 0.5 -> brier = 0.25
         let skill = score.skill_score(0.25);
